@@ -1,0 +1,46 @@
+{
+  "$id": "https://beispiel.novareto.de/schemas/assist-meta.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLM Assist Schema (Meta)",
+  "type": "object",
+  "required": ["$schemaRef", "fields"],
+  "properties": {
+    "$schemaRef": { "type": "string", "format": "uri-reference" },
+    "locale": { "type": "string", "description": "BCP-47 locale (e.g., en, de-DE)" },
+    "formIntro": { "type": "string" },
+    "formOutro": { "type": "string" },
+    "fields": {
+      "type": "object",
+      "description": "Keys are anchors like #startLocation (must exist in the base schema).",
+      "patternProperties": {
+        "^#[A-Za-z][A-Za-z0-9_\\-]*$": { "$ref": "#/$defs/fieldAssist" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "fieldAssist": {
+      "type": "object",
+      "properties": {
+        "hint": { "type": "string" },
+        "questions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "suggestedAnswers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "disambiguation": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "group": { "type": "string" },
+        "order": { "type": "integer" },
+        "style": { "type": "string", "description": "Optional tone/style hint (e.g., 'concise', 'friendly')." }
+      },
+      "required": ["questions"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "$id": "https://beispiel.educorvi.de/schemas/fahrtkosten.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fahrtkosten",
+  "type": "object",
+  "required": ["startLocation"],
+  "properties": {
+    "startLocation": {
+      "$anchor": "startLocation",
+      "type": "string",
+      "title": "Startpunkt bzw. Ausgangspunkt",
+      "description": "Wo sind sie losgefahren (vollständige Adresse)",
+      "examples": ["Zuhause", "Fürth Hbf", "Fürth Busterminal"]
+    }
+  }
+}

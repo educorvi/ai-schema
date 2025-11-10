@@ -1,0 +1,29 @@
+{
+  "$id": "https://beispiel.novareto.de/schemas/fahrtkosten.assist.de.json",
+  "$schema": "https://example.com/schemas/assist-meta.json",
+  "$schemaRef": "https://beispiel.novareto.de/schemas/fahrtkosten.json",
+  "locale": "de-DE",
+  "formIntro": "Ich helfe dir, das Formular kurz und präzise auszufüllen.",
+  "formOutro": "Danke! Bitte prüfe zum Schluss noch einmal alle Angaben.",
+  "fields": {
+    "#startLocation": {
+      "hint": "Das ist der Ausgangspunkt deiner Fahrt.",
+      "questions": [
+        "Wo hast du deine Reise begonnen?",
+        "Was war dein Abfahrtsort?",
+        "Bist du von zu Hause gestartet?"
+      ],
+      "suggestedAnswers": [
+        "Zuhause",
+        "Arbeit",
+        "Bahnhof/Flughafen (z. B. Fürth Hbf, Fürth Busterminal)",
+        "Komplette Adresse"
+      ],
+      "disambiguation": "Wenn die Antwort ungenau ist (z. B. „dort“), bitte um einen konkreten Ortsnamen.",
+      "placeholder": "z. B. Zuhause oder vom Busbahnhof",
+      "group": "Reisedetails",
+      "order": 10,
+      "style": "freundlich"
+    }
+  }
+}

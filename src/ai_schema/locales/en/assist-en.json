@@ -1,0 +1,29 @@
+{
+  "$id": "https://beispiel.novareto.de/schemas/fahrtkosten.assist.en.json",
+  "$schema": "https://example.com/schemas/assist-meta.json",
+  "$schemaRef": "https://beispiel.novareto.de/schemas/fahrtkosten.json",
+  "locale": "en",
+  "formIntro": "I’ll help you fill out the trip form. Short questions, quick confirmations.",
+  "formOutro": "Thanks! Review the details before submitting.",
+  "fields": {
+    "#startLocation": {
+      "hint": "It's the starting point of your trip.",
+      "questions": [
+        "Where did you start your trip?",
+        "What was your departure point?",
+        "Did you start your trip from home?"
+      ],
+      "suggestedAnswers": [
+        "Home",
+        "Work",
+        "Station/Airport (e.g., Berlin Hbf, JFK Terminal 4)",
+        "Full address"
+      ],
+      "disambiguation": "If the answer is vague (e.g., 'there'), ask for a place name.",
+      "placeholder": "e.g., Home or Berlin Hbf",
+      "group": "Trip details",
+      "order": 10,
+      "style": "concise"
+    }
+  }
+}

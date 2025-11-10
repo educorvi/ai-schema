@@ -1,0 +1,38 @@
+{
+  "$id": "https://beispiel.educorvi.de/schemas/fahrtkosten.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fahrtkosten",
+  "type": "object",
+  "required": [
+    "startLocation"
+  ],
+  "properties": {
+    "startLocation": {
+      "$anchor": "startLocation",
+      "type": "string",
+      "title": "Startpunkt bzw. Ausgangspunkt",
+      "description": "Wo sind sie losgefahren (vollständige Adresse)",
+      "examples": [
+        "Zuhause",
+        "Fürth Hbf",
+        "Fürth Busterminal"
+      ],
+      "x-llm:questions": [
+        "Wo hast du deine Reise begonnen?",
+        "Was war dein Abfahrtsort?",
+        "Bist du von zu Hause gestartet?"
+      ],
+      "x-llm:suggestedAnswers": [
+        "Zuhause",
+        "Arbeit",
+        "Bahnhof/Flughafen (z. B. Fürth Hbf, Fürth Busterminal)",
+        "Komplette Adresse"
+      ],
+      "x-llm:disambiguation": "Wenn die Antwort ungenau ist (z. B. „dort“), bitte um einen konkreten Ortsnamen.",
+      "x-llm:style": "freundlich"
+    }
+  },
+  "x-llm:formIntro": "Ich helfe dir, das Formular kurz und präzise auszufüllen.",
+  "x-llm:formOutro": "Danke! Bitte prüfe zum Schluss noch einmal alle Angaben.",
+  "x-llm:locale": "de-DE"
+}
